@@ -13,9 +13,11 @@ function getSearchConsole() {
   const json = process.env.GOOGLE_SERVICE_ACCOUNT_JSON;
   if (!json) throw new Error('GOOGLE_SERVICE_ACCOUNT_JSON is not set.');
   const credentials = JSON.parse(json);
+  const impersonate = process.env.GSC_IMPERSONATE_EMAIL;
   const auth = new google.auth.GoogleAuth({
     credentials,
     scopes: ['https://www.googleapis.com/auth/webmasters.readonly'],
+    ...(impersonate ? { clientOptions: { subject: impersonate } } : {}),
   });
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   return google.searchconsole({ version: 'v1', auth: auth as any });
