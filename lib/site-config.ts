@@ -8,4 +8,5 @@ export const SITE_CONFIG = {
   language: 'en',
   services: ['Local SEO', 'SEO audits & strategy', 'Content marketing / blogging'],
   audienceDescriptor: 'UK small business owners',
+  ga4PropertyId: '508048455',
 } as const;

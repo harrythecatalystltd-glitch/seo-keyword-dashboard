@@ -60,3 +60,36 @@ export interface GSCTrend {
   clicks: number;
   impressions: number;
 }
+
+export interface GA4Trend {
+  date: string;
+  sessions: number;
+  users: number;
+  conversions: number;
+}
+
+export interface GA4Page {
+  page: string;
+  sessions: number;
+  users: number;
+  conversions: number;
+}
+
+export interface GA4Source {
+  source: string;
+  medium: string;
+  sessions: number;
+  conversions: number;
+}
+
+export interface GA4Overview {
+  totals: {
+    sessions: number;
+    users: number;
+    conversions: number;
+    conversionRate: number;
+  };
+  trend: GA4Trend[];
+  topPages: GA4Page[];
+  sources: GA4Source[];
+}
